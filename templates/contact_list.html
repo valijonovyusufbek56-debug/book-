@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontaktlar ro'yxati</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        nav {
+            background: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #667eea;
+            text-decoration: none;
+        }
+        .nav-links a {
+            color: #555;
+            text-decoration: none;
+            margin-left: 20px;
+            padding: 8px 16px;
+            border-radius: 8px;
+        }
+        .nav-links a:hover {
+            background: #667eea;
+            color: white;
+        }
+        .header {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .header h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .btn-add {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+        .btn-add:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102,126,234,0.4);
+        }
+        .contacts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        .contact-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .contact-name {
+            font-size: 22px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+        .contact-info {
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #666;
+        }
+        .btn-view {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 8px 20px;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+        .empty {
+            text-align: center;
+            padding: 50px;
+            background: white;
+            border-radius: 20px;
+            color: #999;
+        }
+        @media (max-width: 768px) {
+            .nav-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .nav-links a {
+                margin: 0 10px;
+            }
+            .contacts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <div class="nav-content">
+                <a href="/" class="logo">📞 Contact Book</a>
+                <div class="nav-links">
+                    <a href="/">🏠 Bosh sahifa</a>
+                    <a href="/contacts/">📋 Kontaktlar</a>
+                    <a href="/contacts/add/">➕ Qo'shish</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="header">
+            <h1>📒 Kontaktlar ro'yxati</h1>
+            <a href="/contacts/add/" class="btn-add">➕ Yangi kontakt qo'shish</a>
+        </div>
+
+        <div class="contacts-grid">
+            {% for contact in contacts %}
+            <div class="contact-card">
+                <div class="contact-name">
+                    {{ contact.name }} {{ contact.last_name }}
+                </div>
+                <div class="contact-info">
+                    <span>📞</span>
+                    <span>{{ contact.phone }}</span>
+                </div>
+                {% if contact.email %}
+                <div class="contact-info">
+                    <span>✉️</span>
+                    <span>{{ contact.email }}</span>
+                </div>
+                {% endif %}
+                <a href="/contacts/{{ contact.id }}/" class="btn-view">Ko'rish</a>
+            </div>
+            {% empty %}
+            <div class="empty">
+                <p>😕 Hech qanday kontakt topilmadi</p>
+                <a href="/contacts/add/" style="color: #667eea;">Birinchi kontaktni qo'shing</a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>

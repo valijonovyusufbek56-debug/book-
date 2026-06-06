@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ contact.name }} | Kontakt ma'lumotlari</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        nav {
+            background: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #667eea;
+            text-decoration: none;
+        }
+        .nav-links a {
+            color: #555;
+            text-decoration: none;
+            margin-left: 20px;
+            padding: 8px 16px;
+            border-radius: 8px;
+        }
+        .nav-links a:hover {
+            background: #667eea;
+            color: white;
+        }
+        .header-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px 20px 0 0;
+            text-align: center;
+            padding: 40px;
+            margin-top: 30px;
+        }
+        .avatar {
+            width: 120px;
+            height: 120px;
+            background: white;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 55px;
+        }
+        .header-card h1 {
+            color: white;
+            font-size: 32px;
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin-top: 10px;
+        }
+        .info-card {
+            background: white;
+            padding: 30px;
+            border-bottom: 1px solid #eee;
+        }
+        .info-card:last-child {
+            border-radius: 0 0 20px 20px;
+        }
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+        .section-title h2 {
+            color: #333;
+            font-size: 20px;
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .info-item {
+            background: #f8f9fa;
+            padding: 18px;
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+        }
+        .label {
+            font-size: 11px;
+            text-transform: uppercase;
+            color: #6c757d;
+            margin-bottom: 8px;
+        }
+        .value {
+            font-size: 17px;
+            color: #2c3e50;
+            font-weight: 500;
+        }
+        .value a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        .empty {
+            color: #adb5bd;
+            font-style: italic;
+        }
+        .buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-back { background: #6c757d; color: white; }
+        .btn-edit { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
+        .btn-delete { background: #dc3545; color: white; }
+        .btn:hover { transform: translateY(-2px); }
+        @media (max-width: 600px) {
+            .buttons { flex-direction: column; }
+            .btn { text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <div class="nav-content">
+                <a href="/" class="logo">📞 Contact Book</a>
+                <div class="nav-links">
+                    <a href="/">🏠 Bosh sahifa</a>
+                    <a href="/contacts/">📋 Kontaktlar</a>
+                    <a href="/contacts/add/">➕ Qo'shish</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="header-card">
+            <div class="avatar">👤</div>
+            <h1>{{ contact.name|default:"Ismi kiritilmagan" }}</h1>
+            <div class="badge">ID: {{ contact.id }}</div>
+        </div>
+
+        <div class="info-card">
+            <div class="section-title">
+                <span>📞</span>
+                <h2>Aloqa uchun</h2>
+            </div>
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="label">Telefon raqam</div>
+                    <div class="value">
+                        {% if contact.phone %}
+                            <a href="tel:{{ contact.phone }}">{{ contact.phone }}</a>
+                        {% else %}
+                            <span class="empty">❌ Raqam mavjud emas</span>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="label">Email manzil</div>
+                    <div class="value">
+                        {% if contact.email %}
+                            <a href="mailto:{{ contact.email }}">{{ contact.email }}</a>
+                        {% else %}
+                            <span class="empty">❌ Email mavjud emas</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-card">
+            <div class="section-title">
+                <span>👤</span>
+                <h2>Shaxsiy ma'lumotlar</h2>
+            </div>
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="label">Ism</div>
+                    <div class="value">{{ contact.name|default:"—" }}</div>
+                </div>
+                <div class="info-item">
+                    <div class="label">Familiya</div>
+                    <div class="value">{{ contact.last_name|default:"—" }}</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-card">
+            <div class="section-title">
+                <span>📍</span>
+                <h2>Manzil</h2>
+            </div>
+            <div class="info-item">
+                <div class="label">Yashash manzili</div>
+                <div class="value">{{ contact.address|default:"Manzil kiritilmagan" }}</div>
+            </div>
+        </div>
+
+        <div class="info-card">
+            <div class="section-title">
+                <span>⏰</span>
+                <h2>Tizim ma'lumotlari</h2>
+            </div>
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="label">Yaratilgan vaqt</div>
+                    <div class="value">{{ contact.created_at|date:"d.m.Y H:i"|default:"—" }}</div>
+                </div>
+                <div class="info-item">
+                    <div class="label">Oxirgi tahrir</div>
+                    <div class="value">{{ contact.updated_at|date:"d.m.Y H:i"|default:"—" }}</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-card">
+            <div class="buttons">
+                <a href="/contacts/" class="btn btn-back">🔙 Kontaktlar ro'yxati</a>
+                <a href="/contacts/edit/{{ contact.id }}/" class="btn btn-edit">✏️ Tahrirlash</a>
+                <a href="/contacts/delete/{{ contact.id }}/" class="btn btn-delete" onclick="return confirm('Kontaktni o\'chirishni xohlaysizmi?')">🗑 O'chirish</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

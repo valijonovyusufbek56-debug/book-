@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card bg-primary text-white mb-5 shadow-lg border-0">
+            <div class="card-body text-center py-5">
+                <h1 class="display-4 fw-bold">
+                    <i class="bi bi-journal-bookmark-fill"></i> Xush kelibsiz!
+                </h1>
+                <p class="lead">Sizning shaxsiy kontaktlar boshqaruv tizimingiz</p>
+                <hr class="my-4 bg-white">
+                <div class="d-flex justify-content-center gap-3 flex-wrap">
+                    <div class="alert alert-light text-primary d-inline-block px-4 py-2 mb-0">
+                        <i class="bi bi-people-fill fs-4"></i>
+                        <strong class="fs-2">{{ total_contacts }}</strong> ta kontakt
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <a href="{% url 'contact_list' %}" class="btn btn-light btn-lg px-5">
+                        <i class="bi bi-eye"></i> Kontaktlarni ko'rish
+                    </a>
+                    <a href="{% url 'add_contact' %}" class="btn btn-outline-light btn-lg px-5">
+                        <i class="bi bi-plus-circle"></i> Yangi kontakt qo'shish
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <h3 class="fw-bold mb-4">
+            <i class="bi bi-folder2-open text-primary"></i> Kategoriyalar
+        </h3>
+        
+        {% if categories %}
+        <div class="row g-4 mb-5">
+            {% for cat in categories %}
+            <div class="col-md-3 col-sm-6">
+                <div class="card shadow-sm border-0 text-center card-hover">
+                    <div class="card-body">
+                        <div class="display-1 text-primary mb-3">
+                            <i class="bi bi-folder-fill"></i>
+                        </div>
+                        <h5 class="card-title fw-bold">{{ cat.name }}</h5>
+                        <p class="card-text text-muted">
+                            <i class="bi bi-person"></i> {{ cat.contact_count }} ta kontakt
+                        </p>
+                        <a href="{% url 'contact_list' %}?category={{ cat.id }}" class="btn btn-outline-primary btn-sm">
+                            <i class="bi bi-eye"></i> Ko'rish
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="alert alert-info text-center">
+            <i class="bi bi-info-circle fs-1"></i>
+            <p class="mb-0">Hozircha kategoriyalar yo'q. Admin panel orqali kategoriya qo'shing.</p>
+        </div>
+        {% endif %}
+
+        <div class="row mt-4">
+            <div class="col-md-4">
+                <div class="card bg-success text-white shadow-sm">
+                    <div class="card-body text-center">
+                        <i class="bi bi-person-plus fs-1"></i>
+                        <h3>+{{ total_contacts }}</h3>
+                        <p>Jami kontaktlar</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card bg-info text-white shadow-sm">
+                    <div class="card-body text-center">
+                        <i class="bi bi-folder fs-1"></i>
+                        <h3>{{ categories.count }}</h3>
+                        <p>Kategoriyalar soni</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card bg-warning text-white shadow-sm">
+                    <div class="card-body text-center">
+                        <i class="bi bi-calendar fs-1"></i>
+                        <h3>24/7</h3>
+                        <p>Doimiy mavjud</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0"><i class="bi bi-plus-circle"></i> Yangi kategoriya</h4>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label">Kategoriya nomi</label>
+                        <input type="text" name="name" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="bi bi-save"></i> Qo'shish
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0"><i class="bi bi-folder"></i> Kategoriyalar ro'yxati</h4>
+            </div>
+            <div class="card-body">
+                {% if categories %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Kategoriya nomi</th>
+                                <th>Kontaktlar soni</th>
+                                <th>Amallar</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for cat in categories %}
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+                                <td>
+                                    <i class="bi bi-folder-fill text-primary"></i>
+                                    <strong>{{ cat.name }}</strong>
+                                </td>
+                                <td>
+                                    <span class="badge bg-secondary">{{ cat.contact_count }} ta</span>
+                                </td>
+                                <td>
+                                    <a href="{% url 'contact_list' %}?category={{ cat.id }}" 
+                                       class="btn btn-sm btn-outline-info">
+                                        <i class="bi bi-eye"></i> Ko'rish
+                                    </a>
+                                 
+                                    <form method="post" action="{% url 'delete_category' cat.id %}" 
+                                          style="display: inline-block;">
+                                        {% csrf_token %}
+                                        <button type="submit" 
+                                                class="btn btn-sm btn-outline-danger"
+                                                onclick="return confirm('{{ cat.name }} kategoriyasini o\'chirmoqchimisiz? Bu kategoriyadagi barcha kontaktlar ham o\'chadi!')">
+                                            <i class="bi bi-trash"></i> O'chirish
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center py-4">
+                    <i class="bi bi-folder fs-1 text-muted"></i>
+                    <p class="text-muted mt-2">Hozircha kategoriyalar yo'q</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
